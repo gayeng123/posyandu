@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>POSYANDU NUSA INDAH — Posyandu & Layanan Kesehatan Ibu & Anak</title>
+  <meta name="description" content="POSYANDU NUSA INDAH — Pendaftaran, Jadwal, Konsultasi, Penimbangan, Galeri, dan Info lengkap untuk warga." />
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* ===========================
+       RESET & BASE
+    ============================ */
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:"Poppins",system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial;
+      color:#24463a;
+      background: linear-gradient(180deg,#f7fff6 0%, #eef9ff 100%);
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.5;
+    }
+    a{color:inherit;text-decoration:none}
+    img{max-width:100%;display:block;border-radius:12px}
+
+    /* ===========================
+       LAYOUT
+    ============================ */
+    header{
+      background: linear-gradient(135deg,#7fd89a 0%,#46b2ff 60%);
+      color:white;
+      padding:48px 20px;
+      border-bottom-left-radius:18px;
+      border-bottom-right-radius:18px;
+      box-shadow: 0 8px 30px rgba(36,70,58,0.12);
+      position:relative;
+      overflow:hidden;
+    }
+    .container{max-width:1100px;margin:0 auto;padding:0 18px}
+
+    .brand{
+      display:flex;
+      gap:16px;
+      align-items:center;
+      justify-content:space-between;
+      flex-wrap:wrap;
+    }
+
+    .logo {
+      display:flex;
+      gap:12px;
+      align-items:center;
+    }
+    .logo .mark{
+      width:64px;height:64px;border-radius:14px;
+      background:linear-gradient(135deg,#fff 0%, rgba(255,255,255,0.2)100%);
+      box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+      display:flex;align-items:center;justify-content:center;
+      font-weight:700;color:#1b5e20;
+      font-size:26px;
+    }
+    .brand h1{font-size:1.5rem;margin:0}
+    .brand p{opacity:0.95;margin:0;font-weight:600;}
+
+    nav{
+      margin-top:20px;
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      justify-content:center;
+    }
+    nav a{
+      padding:9px 14px;border-radius:10px;
+      background:rgba(255,255,255,0.12);
+      color:white;font-weight:600;
+      transition:all .18s ease;
+      backdrop-filter: blur(4px);
+    }
+    nav a:hover{transform:translateY(-3px);box-shadow:0 6px 18px rgba(0,0,0,0.08)}
+
+    /* ===========================
+       HERO
+    ============================ */
+    .hero{
+      display:grid;
+      grid-template-columns: 1fr 420px;
+      gap:28px;
+      align-items:center;
+      margin-top:28px;
+    }
+    .hero-card{
+      background:rgba(255,255,255,0.95);
+      padding:26px;border-radius:12px;
+      box-shadow:0 10px 30px rgba(36,70,58,0.08);
+    }
+    .hero h2{margin:0 0 10px;font-size:1.6rem;color:#0f3f2d}
+    .hero p.lead{color:#275c4b;margin-bottom:18px}
+    .cta-group{display:flex;gap:12px;flex-wrap:wrap}
+    .btn{
+      display:inline-flex;align-items:center;gap:10px;padding:11px 16px;border-radius:10px;
+      background:#1b7a43;color:white;border:none;font-weight:700;cursor:pointer;
+      box-shadow: 0 8px 20px rgba(27,122,67,0.14);transition:transform .12s ease;
+    }
+    .btn.secondary{
+      background:transparent;color:#0f3f2d;border:2px solid rgba(11,67,45,0.08);font-weight:700;
+    }
+    .btn:active{transform:translateY(1px)}
+
+    .hero-visual{
+      background:linear-gradient(180deg,#fff 0%, rgba(250,250,250,0.9)100%);
+      padding:16px;border-radius:12px;display:flex;flex-direction:column;gap:12px;
+      align-items:center;justify-content:center;
+      box-shadow:0 10px 30px rgba(16,99,66,0.06);
+    }
+    .stat-grid{display:flex;gap:12px;width:100%;justify-content:space-between}
+    .stat{background:#ecfff1;padding:12px;border-radius:10px;width:48%;text-align:center}
+    .stat h3{margin:0;color:#16693d}
+    .stat p{margin:6px 0 0;font-weight:600;color:#1b5e3a}
+
+    /* ===========================
+       MAIN SECTIONS
+    ============================ */
+    main{margin-top:26px;padding-bottom:40px}
+    section{margin-top:36px}
+    section h2{font-size:1.3rem;margin-bottom:14px;color:#14402b}
+    .card{
+      background:white;padding:18px;border-radius:12px;box-shadow:0 6px 18px rgba(4,40,28,0.05);
+    }
+
+    /* Grid utilities */
+    .grid{display:grid;gap:16px}
+    .grid.cols-3{grid-template-columns:repeat(3,1fr)}
+    .grid.cols-2{grid-template-columns:repeat(2,1fr)}
+    .grid.auto{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+
+    /* Activities */
+    .activity{
+      padding:14px;border-radius:12px;background:linear-gradient(180deg,#f3fff3 0%,#f1fff9 100%);
+      display:flex;gap:12px;align-items:center;
+    }
+    .activity .icon{
+      width:56px;height:56px;border-radius:10px;display:flex;align-items:center;justify-content:center;
+      background:linear-gradient(135deg,#a5f3c9 0%,#66c28f 100%);box-shadow:0 6px 18px rgba(16,99,66,0.06);
+      font-weight:800;color:#044324;
+    }
+    .activity h4{margin:0;color:#0f3f2d;font-size:1rem}
+    .activity p{margin:6px 0 0;color:#275c4b;font-size:0.95rem}
+
+    /* Jadwal table */
+    table{width:100%;border-collapse:collapse;margin-top:10px}
+    thead th{background:linear-gradient(90deg,#46b2ff,#7fd89a);color:white;padding:12px;border-radius:8px}
+    tbody td{padding:12px;background:white;border-bottom:1px solid #eef7f2;text-align:center}
+    tr:last-child td{border-bottom:0}
+
+    /* Forms */
+    .form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    label{font-weight:600;font-size:0.95rem;color:#123826}
+    input[type="text"], input[type="number"], input[type="email"], select, textarea{
+      width:100%;padding:10px;border-radius:8px;border:1px solid #e4f2ea;background:#fbfffb;
+      font-size:0.95rem;color:#133826;
+    }
+    textarea{min-height:110px;resize:vertical}
+    .muted{color:#2a6b4a;font-size:0.9rem}
+
+    /* Gallery */
+    .gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+    .gallery figure{margin:0;overflow:hidden;border-radius:12px}
+    .gallery figcaption{padding:8px;font-size:0.88rem;color:#14402b;background:#f7fffa;text-align:center}
+
+    /* Pembuat web */
+    .team{display:flex;gap:14px;flex-wrap:wrap}
+    .person{display:flex;gap:12px;align-items:center;background:linear-gradient(180deg,#fff 0%,#fbfff9 100%);padding:12px;border-radius:12px;box-shadow:0 8px 22px rgba(2,40,30,0.04)}
+    .avatar{width:72px;height:72px;border-radius:12px;overflow:hidden;flex-shrink:0}
+    .person h4{margin:0;color:#133826}
+    .person p{margin:4px 0 0;color:#2a6b4a;font-size:0.9rem}
+
+    /* Footer */
+    footer{margin-top:40px;padding:26px 0;background:linear-gradient(180deg,#e9fbef 0%,#f2fcff 100%);border-top:1px solid #e6f4ea}
+    .footer-grid{display:flex;gap:12px;justify-content:space-between;flex-wrap:wrap}
+
+    /* Responsive */
+    @media (max-width:980px){
+      .hero{grid-template-columns:1fr}
+      .grid.cols-3{grid-template-columns:repeat(2,1fr)}
+      .gallery{grid-template-columns:repeat(2,1fr)}
+      .form-row{grid-template-columns:1fr}
+      nav{justify-content:space-around}
+    }
+    @media (max-width:560px){
+      .grid.cols-3{grid-template-columns:1fr}
+      .gallery{grid-template-columns:1fr}
+      .brand{flex-direction:column;align-items:flex-start}
+      nav{gap:6px}
+    }
+
+    /* small helpers */
+    .small{font-size:0.88rem;color:#2b6b4a}
+    .badge{display:inline-block;padding:6px 10px;background:#dff7e7;border-radius:12px;font-weight:700;color:#0c4b2d}
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="container">
+      <div class="brand">
+        <div class="logo" aria-hidden="true">
+          <div class="mark">PS</div>
+          <div>
+            <h1>Posyandu Desa Nusa Indah</h1>
+            <p class="small">Peduli Ibu & Anak • Kegiatan Rutin • Konsultasi Gratis</p>
+          </div>
+        </div>
+
+        <div class="contact small" style="text-align:right">
+          <div class="muted">Balai Desa Randusari— Jl. Jayadi Redjo 03/01 Tahunan Randusari Jepara</div>
+        </div>
+      </div>
+
+      <nav aria-label="Main navigation" style="margin-top:18px">
+        <a href="#beranda">Beranda</a>
+        <a href="#profil">Profil</a>
+        <a href="#kegiatan">Kegiatan</a>
+        <a href="#jadwal">Jadwal</a>
+        <a href="#pendaftaran">Pendaftaran</a>
+        <a href="#konsultasi">Konsultasi</a>
+        <a href="#penimbangan">Penimbangan</a>
+        <a href="#galeri">Galeri</a>
+        <a href="#pembuat">Pembuat</a>
+      </nav>
+
+      <div class="hero" style="margin-top:22px">
+        <div class="hero-card">
+          <h2>Selamat Datang di Posyandu Nusa Indah</h2>
+          <p class="lead">Kami menyediakan layanan pemeriksaan balita, imunisasi, edukasi gizi, konsultasi ibu hamil, dan penimbangan rutin — dengan suasana ramah dan tenaga kader yang berdedikasi.</p>
+
+          <div class="cta-group">
+            <button class="btn" id="btnDaftar">📝 Daftar Balita</button>
+            <button class="btn secondary" id="btnKonsul">💬 Konsultasi Online</button>
+            <a class="btn secondary" href="#jadwal">📅 Lihat Jadwal</a>
+          </div>
+
+          <div style="margin-top:18px" class="small">Bawa selalu <strong>KMS</strong> saat penimbangan. Layanan gratis untuk warga Desa Sehat.</div>
+        </div>
+
+        <aside class="hero-visual">
+          <div style="width:100%;text-align:center">
+            <img src="1.jpeg" alt="Ibu dan balita sedang posyandu" style="border-radius:12px;height:220px;object-fit:cover">
+          </div>
+
+          <div class="stat-grid" style="margin-top:6px">
+            <div class="stat">
+              <h3>46</h3>
+              <p>Balita Terdaftar</p>
+            </div>
+            <div class="stat">
+              <h3>12</h3>
+              <p>Kader Aktif</p>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" id="beranda">
+    <!-- PROFIL -->
+    <section id="profil">
+      <h2>Profil Desa & Visi Misi</h2>
+      <div class="card grid cols-2">
+        <div>
+          <h3 style="margin-top:0">Visi</h3>
+          <p class="small">“Terwujudnya Desa Sehat yang Mandiri, Peduli, dan Sadar Kesehatan Keluarga.”</p>
+
+          <h3 style="margin-top:14px">Misi</h3>
+          <ul class="small">
+            <li>Meningkatkan kualitas pelayanan kesehatan ibu & anak.</li>
+            <li>Menguatkan peran kader dan edukasi gizi.</li>
+            <li>Mendorong partisipasi aktif masyarakat dalam Posyandu.</li>
+            <li>Menurunkan angka stunting melalui program terpadu.</li>
+          </ul>
+        </div>
+
+        <div>
+          <h3>Kontak & Layanan</h3>
+          <p class="small">Balai Desa Randusari  — Jl. Jayadi Redjo 03/01 Tahunan Randusari Jepara</p>
+          <p class="small">Jam layanan: <strong>Senin - Jumat, 08:00 - 12:00</strong></p>
+          <div style="margin-top:8px">
+            <span class="badge">Imunisasi</span> <span class="badge" style="background:#d0f3ff;color:#054b6a">Penyuluhan Gizi</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- KEGIATAN -->
+    <section id="kegiatan">
+      <h2>Kegiatan Utama Posyandu</h2>
+      <div class="grid auto">
+        <div class="card activity">
+          <div class="icon">⚕️</div>
+          <div>
+            <h4>Pemeriksaan Balita</h4>
+            <p>Pengukuran berat & tinggi setiap bulan untuk memantau tumbuh kembang.</p>
+          </div>
+        </div>
+
+        <div class="card activity">
+          <div class="icon">💉</div>
+          <div>
+            <h4>Imunisasi Rutin</h4>
+            <p>Vaksin dasar sesuai jadwal untuk perlindungan terhadap penyakit menular.</p>
+          </div>
+        </div>
+
+        <div class="card activity">
+          <div class="icon">🥗</div>
+          <div>
+            <h4>Penyuluhan Gizi</h4>
+            <p>Pemberian penyuluhan gizi untuk ibu hamil & balita agar tercapai status gizi optimal.</p>
+          </div>
+        </div>
+
+        <div class="card activity">
+          <div class="icon">🏃‍♀️</div>
+          <div>
+            <h4>Senam Lansia</h4>
+            <p>Kegiatan kebugaran untuk lansia agar tetap sehat dan mandiri.</p>
+          </div>
+        </div>
+
+        <div class="card activity">
+          <div class="icon">📚</div>
+          <div>
+            <h4>Edukasi Kesehatan</h4>
+            <p>Workshop dan penyuluhan rutin mengenai pola hidup bersih dan sehat.</p>
+          </div>
+        </div>
+
+        <div class="card activity">
+          <div class="icon">🤝</div>
+          <div>
+            <h4>Konsultasi Gratis</h4>
+            <p>Konsultasi kesehatan ibu & anak yang mudah diakses oleh warga.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- JADWAL -->
+    <section id="jadwal">
+      <h2>Jadwal Posyandu & Kegiatan Bulanan</h2>
+      <div class="card">
+        <table aria-label="Jadwal posyandu">
+          <thead>
+            <tr>
+              <th>Tanggal</th>
+              <th>Kegiatan</th>
+              <th>Waktu</th>
+              <th>Tempat</th>
+            </tr>
+          </thead>
+          <tbody id="jadwalBody">
+            <tr>
+              <td>5 Okt 2025</td>
+              <td>Imunisasi & Pemeriksaan</td>
+              <td>09:00 - 11:00</td>
+              <td>Balai Desa</td>
+            </tr>
+              <td>08 Nov 2025</td>
+              <td>Imunisasi & Pemeriksaan</td>
+              <td>09:00 - 11:00</td>
+              <td>Balai Desa</td>
+            </tr>
+            <tr>
+              <td>13 Des 2025</td>
+              <td>Imunisasi & Pemeriksaan</td>
+              <td>09:00 - 11:00</td>
+              <td>Balai Desa</td>
+            </tr>
+          </tbody>
+        </table>
+        <div style="margin-top:12px" class="small">Catatan: Jadwal dapat berubah. Silakan hubungi kader untuk konfirmasi.</div>
+      </div>
+    </section>
+
+    <!-- PENIMBANGAN -->
+    <section id="penimbangan">
+      <h2>Informasi Penimbangan & Catatan Gizi</h2>
+      <div class="card grid cols-2">
+        <div>
+          <h3>Kenapa Penimbangan Penting?</h3>
+          <p class="small">Penimbangan memberi gambaran status gizi anak. Dari data ini, kader & tenaga kesehatan dapat melakukan intervensi gizi lebih awal.</p>
+          <ul class="small">
+            <li>Gunakan KMS saat datang.</li>
+            <li>Catat berat badan dan tinggi setiap kunjungan.</li>
+            <li>Konsultasikan jika ada penurunan berat secara tajam.</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Ringkasan Hasil Terakhir</h3>
+          <p class="small">Bulan lalu: <strong>Balita sehat 23</strong>, <strong>Gizi kurang 3</strong>.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PENDAFTARAN -->
+  <!-- ==========================
+     BAGIAN PENDAFTARAN DIUBAH KE GOOGLE FORM
+========================== -->
+<section id="pendaftaran">
+  <h2>Form Pendaftaran Balita Baru</h2>
+  <div class="card">
+    <p class="small">Silakan isi formulir pendaftaran balita baru melalui Google Form di bawah ini. Pastikan data yang dimasukkan sudah benar.</p>
+    
+    <!-- Ganti link di bawah ini dengan link form kamu -->
+    <iframe 
+      src="https://forms.gle/3CS7vA71uoqJ5Jw8A" 
+      width="100%" 
+      height="900" 
+      frameborder="0" 
+      marginheight="0" 
+      marginwidth="0">
+      Memuat…
+    </iframe>
+
+    <p class="small" style="margin-top:10px;">
+      Jika formulir tidak muncul, <a href="https://docs.google.com/forms/d/e/1FAIpQLSexampleGoogleFormLink/viewform" target="_blank" style="color:#1b7a43;font-weight:600;">klik di sini</a> untuk membuka langsung di tab baru.
+    </p>
+  </div>
+</section>
+
+
+    <!-- KONSULTASI -->
+    <!-- ==========================
+     KOSULTASI KESEHATAN IBU&ANAK
+========================== -->
+<section id="pendaftaran">
+  <h2>Form Konsultasi Kesehatan Ibu & Anak </h2>
+  <div class="card">
+    <p class="small">Silakan isi formulir pendaftaran balita baru melalui Google Form di bawah ini. Pastikan data yang dimasukkan sudah benar.</p>
+    
+    <!-- Ganti link di bawah ini dengan link form kamu -->
+    <iframe 
+      src="https://forms.gle/XC7VhUAeAu6eRWmv8" 
+      width="100%" 
+      height="900" 
+      frameborder="0" 
+      marginheight="0" 
+      marginwidth="0">
+      Memuat…
+    </iframe>
+
+    <p class="small" style="margin-top:10px;">
+      Jika formulir tidak muncul, <a href="https://docs.google.com/forms/d/e/1FAIpQLSexampleGoogleFormLink/viewform" target="_blank" style="color:#1b7a43;font-weight:600;">klik di sini</a> untuk membuka langsung di tab baru.
+    </p>
+  </div>
+</section>
+
+    <!-- GALERI -->
+    <section id="galeri">
+      <h2>Galeri Kegiatan</h2>
+      <div class="card">
+        <div class="gallery" id="galleryGrid">
+          <figure>
+            <img src="2.jpeg" alt="Imunisasi">
+            <figcaption>Imunisasi & Pemberian Vaksin</figcaption>
+          </figure>
+          <figure>
+            <img src="4.jpeg" alt="Kondisi Posyandu Nusa Indah">
+            <figcaption>Kondisi Posyandu Nusa Indah</figcaption>
+          </figure>
+          <figure>
+            <img src="3.jpeg" alt="Pengukur Tinggi Badan dan Berat Badan">
+            <figcaption>Pengukur Tinggi Badan dan Berat Badan</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- PEMBUAT -->
+    <section id="pembuat">
+      <h2>Pembuat Website</h2>
+      <div class="card">
+        <p class="small">Tim pembuat website Posyandu Desa Sehat. Silakan hubungi untuk pengembangan lebih lanjut</p>
+
+        <div class="team" style="margin-top:12px">
+          <!-- Person 1 -->
+          <div class="person">
+            <div class="avatar">
+              <img src="5.jpeg" alt="Foto Salma Apriliamatul Fitri">
+            </div>
+            <div>
+              <h4>Salma Apriliamatul Fitri</h4>
+              <p>3622110003 <br><span class="small muted">Prodi Sistem dan Teknologi Informasi</span></p>
+            </div>
+          </div>
+
+          <!-- Person 2 -->
+          <div class="person">
+            <div class="avatar">
+              <img src="6.jpeg" alt="Foto Bisma Reihan">
+            </div>
+            <div>
+              <h4>Bisma Reihan</h4>
+              <p>3322110005 <br><span class="small muted"> Prodi Pendidikan Informatika</span></p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <strong>Posyandu Nusa Indah</strong>
+          <div class="small" style="margin-top:6px">Balai Desa Randusari • Jl. Jayadi Redjo 03/01 Tahunan Randusari Jepara </div>
+        </div>
+        <div style="text-align:right">
+          <div class="small">© 2025 Posyandu Nusa Indah</div>
+          <div class="small" style="margin-top:6px">Dibuat oleh Salma & Bisma</div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===========================
+       SCRIPT: INTERAKSI SEDERHANA
+       - Menyimpan pendaftaran & konsultasi ke localStorage
+       - Menampilkan notifikasi kecil
+    ============================ -->
+  <script>
+    // Utility: show status message
+    function showStatus(elId, text, success=true){
+      const el = document.getElementById(elId);
+      el.textContent = text;
+      el.style.color = success ? '#0b6b3c' : '#8b1d1d';
+      setTimeout(()=>{ el.textContent = ''; }, 7000);
+    }
+
+    // FORM PENDAFTARAN
+    const formDaftar = document.getElementById('formDaftar');
+    formDaftar.addEventListener('submit', function(e){
+      e.preventDefault();
+      const data = {
+        namaBalita: document.getElementById('namaBalita').value.trim(),
+        usia: document.getElementById('usia').value,
+        namaIbu: document.getElementById('namaIbu').value.trim(),
+        hpIbu: document.getElementById('hpIbu').value.trim(),
+        alamat: document.getElementById('alamat').value.trim(),
+        waktu: new Date().toISOString()
+      };
+      // simpan ke localStorage (sebagai simulasi backend)
+      const daftar = JSON.parse(localStorage.getItem('pendaftar')) || [];
+      daftar.push(data);
+      localStorage.setItem('pendaftar', JSON.stringify(daftar));
+      showStatus('statusDaftar', '✅ Pendaftaran berhasil dikirim. Kader akan menghubungi Anda.');
+      formDaftar.reset();
+      console.log('Daftar tersimpan lokal:', data);
+    });
+
+    document.getElementById('btnResetForm').addEventListener('click', function(){
+      formDaftar.reset();
+      showStatus('statusDaftar', 'Form dibersihkan.', true);
+    });
+
+    // FORM KONSULTASI
+    const formKonsul = document.getElementById('formKonsul');
+    formKonsul.addEventListener('submit', function(e){
+      e.preventDefault();
+      const item = {
+        nama: document.getElementById('namaKonsul').value.trim(),
+        jenis: document.getElementById('jenisKonsul').value,
+        pertanyaan: document.getElementById('pertanyaan').value.trim(),
+        waktu: new Date().toISOString()
+      };
+      const konsul = JSON.parse(localStorage.getItem('konsultasi')) || [];
+      konsul.push(item);
+      localStorage.setItem('konsultasi', JSON.stringify(konsul));
+      showStatus('statusKonsul', '💬 Pertanyaan terkirim. Kader akan menindaklanjuti.');
+      formKonsul.reset();
+      console.log('Konsultasi tersimpan lokal:', item);
+    });
+
+    document.getElementById('btnClearKonsul').addEventListener('click', function(){
+      formKonsul.reset();
+      showStatus('statusKonsul', 'Form konsultasi dibersihkan.', true);
+    });
+
+    // CTA buttons scroll & focus to forms
+    document.getElementById('btnDaftar').addEventListener('click', function(){
+      location.href = '#pendaftaran';
+      document.getElementById('namaBalita').focus();
+    });
+    document.getElementById('btnKonsul').addEventListener('click', function(){
+      location.href = '#konsultasi';
+      document.getElementById('namaKonsul').focus();
+    });
+
+    // Tombol rekap (contoh: menampilkan ringkasan pendaftar)
+    document.getElementById('btnLihatRekap').addEventListener('click', function(){
+      const daftar = JSON.parse(localStorage.getItem('pendaftar')) || [];
+      const counth = daftar.length;
+      alert('Rekap Pendaftaran (tersimpan lokal): ' + counth + ' orang.');
+    });
+
+    // Untuk pengujian cepat: kalau tidak ada data, tambahkan satu contoh
+    (function seedExample(){
+      if(!localStorage.getItem('pendaftar')){
+        const demo = [{namaBalita:'Ani', usia:24, namaIbu:'Ibu Siti', hpIbu:'081212345678', alamat:'RT01/RW02', waktu:new Date().toISOString()}];
+        localStorage.setItem('pendaftar', JSON.stringify(demo));
+      }
+    })();
+
+    // Accessibility: keyboard focus outlines (subtle)
+    document.addEventListener('keydown', function(e){
+      if(e.key === 'Tab'){
+        document.body.classList.add('show-focus');
+      }
+    });
+  </script>
+</body>
+</html>
